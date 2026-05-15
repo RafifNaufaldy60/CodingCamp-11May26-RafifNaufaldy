@@ -1,0 +1,478 @@
+/* ============================================================
+   CSS RESET / BASE
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  background-color: #f5f7fa;
+  color: #1a1a2e;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+
+header {
+  background-color: #1a1a2e;
+  color: #ffffff;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+#balance-display {
+  font-size: 1.1rem;
+  font-weight: 600;
+  background-color: #16213e;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+main {
+  max-width: 860px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+section {
+  background-color: #ffffff;
+  border: 1px solid #dde1e9;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+}
+
+/* ============================================================
+   STORAGE WARNING BANNER
+   ============================================================ */
+
+#storage-warning {
+  background-color: #fff3cd;
+  color: #664d03;
+  border: 1px solid #ffecb5;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ============================================================
+   FORM STYLES
+   ============================================================ */
+
+#form-section h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #1a1a2e;
+}
+
+#transaction-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.form-row label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1a1a2e;
+  background-color: #ffffff;
+  border: 1.5px solid #c4c9d4;
+  border-radius: 6px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  appearance: auto;
+}
+
+input[type="text"]::placeholder,
+input[type="number"]::placeholder,
+textarea::placeholder {
+  color: #6b7280;
+}
+
+input[type="text"]:hover,
+input[type="number"]:hover,
+select:hover,
+textarea:hover {
+  border-color: #8b95a8;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #4361ee;
+  outline-offset: 2px;
+  border-color: #4361ee;
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+}
+
+/* Visible focus for keyboard navigation (focus-visible) */
+input[type="text"]:focus-visible,
+input[type="number"]:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #4361ee;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.2rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #4361ee;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+button:hover {
+  background-color: #3451d1;
+}
+
+button:active {
+  background-color: #2a40b8;
+}
+
+button:focus,
+button:focus-visible {
+  outline: 2px solid #4361ee;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.3);
+}
+
+/* ============================================================
+   FORM ERRORS
+   ============================================================ */
+
+#form-errors {
+  font-size: 0.875rem;
+  color: #b91c1c;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.2s ease, padding 0.2s ease;
+}
+
+#form-errors:not(:empty) {
+  padding: 0.6rem 0.85rem;
+  max-height: 200px;
+}
+
+#form-errors ul {
+  list-style: disc;
+  padding-left: 1.2rem;
+}
+
+#form-errors li {
+  margin-bottom: 0.2rem;
+}
+
+/* ============================================================
+   CONTROLS SECTION
+   ============================================================ */
+
+#controls-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1.25rem;
+}
+
+#controls-section select {
+  width: auto;
+  min-width: 160px;
+}
+
+#toggle-view {
+  background-color: #0f3460;
+  margin-left: auto;
+}
+
+#toggle-view:hover {
+  background-color: #0a2540;
+}
+
+/* ============================================================
+   TRANSACTION LIST
+   ============================================================ */
+
+#list-view {
+  padding: 0;
+  overflow: hidden;
+}
+
+#transaction-list {
+  list-style: none;
+  max-height: 420px;
+  overflow-y: auto;
+  padding: 0;
+}
+
+#transaction-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid #eef0f4;
+  transition: background-color 0.1s ease;
+}
+
+#transaction-list li:last-child {
+  border-bottom: none;
+}
+
+#transaction-list li:hover {
+  background-color: #f8f9fc;
+}
+
+.transaction-name {
+  flex: 1 1 auto;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #1a1a2e;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transaction-category {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4361ee;
+  background-color: #eef1fd;
+  padding: 0.2rem 0.55rem;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.transaction-amount {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  white-space: nowrap;
+  min-width: 70px;
+  text-align: right;
+}
+
+.delete-btn {
+  background-color: transparent;
+  color: #6b7280;
+  border: 1.5px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.delete-btn:hover {
+  color: #b91c1c;
+  border-color: #fca5a5;
+  background-color: #fef2f2;
+}
+
+.delete-btn:focus,
+.delete-btn:focus-visible {
+  outline: 2px solid #b91c1c;
+  outline-offset: 2px;
+}
+
+/* Empty state for list */
+.empty-state {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+/* ============================================================
+   MONTHLY SUMMARY VIEW
+   ============================================================ */
+
+#summary-view {
+  padding: 1.25rem 1.5rem;
+}
+
+#monthly-summary-content {
+  display: grid;
+  gap: 1rem;
+}
+
+.month-block {
+  border: 1px solid #eef0f4;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.month-heading {
+  background-color: #f0f4ff;
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  border-bottom: 1px solid #dde1e9;
+}
+
+.month-categories {
+  list-style: none;
+  padding: 0.5rem 1rem;
+}
+
+.month-categories li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.3rem 0;
+  font-size: 0.9rem;
+  color: #374151;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.month-categories li:last-child {
+  border-bottom: none;
+}
+
+/* ============================================================
+   CHART SECTION
+   ============================================================ */
+
+#chart-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+/* Give the canvas a fixed square container so Chart.js has a stable
+   reference size. Do NOT set height: auto — that causes Chart.js to
+   collapse the canvas to zero after the initial render animation. */
+#spending-chart {
+  width: 320px !important;
+  height: 320px !important;
+  max-width: 100%;
+}
+
+#chart-empty-state {
+  color: #6b7280;
+  font-size: 0.95rem;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ============================================================
+   SCREEN-READER ONLY UTILITY
+   ============================================================ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (min-width: 600px) {
+  #transaction-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-actions {
+    grid-column: 1 / -1;
+  }
+
+  #form-errors {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #controls-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #toggle-view {
+    margin-left: 0;
+  }
+
+  #transaction-list li {
+    flex-wrap: wrap;
+  }
+}

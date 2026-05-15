@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense &amp; Budget Visualizer</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+  <header>
+    <h1>Expense &amp; Budget Visualizer</h1>
+    <div id="balance-display">Total Spent: Rp0</div>
+  </header>
+
+  <main>
+
+    <!-- Input Form -->
+    <section id="form-section">
+      <form id="transaction-form" novalidate>
+        <div class="form-row">
+          <label for="item-name">Item Name</label>
+          <input id="item-name" type="text" placeholder="e.g. Coffee" autocomplete="off" />
+        </div>
+
+        <div class="form-row">
+          <label for="item-amount">Amount (Rp)</label>
+          <input id="item-amount" type="number" min="1" step="1" placeholder="0" />
+        </div>
+
+        <div class="form-row">
+          <label for="category-select">Category</label>
+          <select id="category-select"></select>
+        </div>
+
+        <div class="form-row">
+          <label for="custom-category">New Category</label>
+          <input id="custom-category" type="text" placeholder="New category" autocomplete="off" />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit">Add Transaction</button>
+        </div>
+
+        <div id="form-errors" aria-live="polite" role="alert"></div>
+      </form>
+    </section>
+
+    <!-- Controls: Sort + View Toggle -->
+    <section id="controls-section">
+      <label for="sort-control" class="sr-only">Sort transactions</label>
+      <select id="sort-control" aria-label="Sort transactions">
+        <option value="default">Original order</option>
+        <option value="amount-asc">Amount ↑</option>
+        <option value="amount-desc">Amount ↓</option>
+        <option value="category-az">Category A–Z</option>
+      </select>
+      <button id="toggle-view" type="button">Monthly Summary</button>
+    </section>
+
+    <!-- Transaction List View -->
+    <section id="list-view">
+      <ul id="transaction-list" aria-label="Transaction list"></ul>
+    </section>
+
+    <!-- Monthly Summary View (hidden by default) -->
+    <section id="summary-view" hidden>
+      <div id="monthly-summary-content"></div>
+    </section>
+
+    <!-- Chart -->
+    <section id="chart-section">
+      <canvas id="spending-chart" aria-label="Spending by category pie chart" role="img"></canvas>
+      <p id="chart-empty-state" hidden>No transactions yet.</p>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
